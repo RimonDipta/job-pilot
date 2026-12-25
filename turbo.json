@@ -1,0 +1,25 @@
+{
+  "globalPassThroughEnv": [
+    "AUTH_*",
+    "JOBPILOT_OWNER_EMAIL",
+    "AI_*",
+    "INNGEST_*",
+    "DATABASE_URL",
+    "DIRECT_URL",
+    "WORKER_PORT"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

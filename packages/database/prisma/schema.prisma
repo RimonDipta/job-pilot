@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+model User {
+  id        String             @id
+  documents UploadedDocument[]
+  facts     ResumeFact[]
+  versions  ResumeVersion[]
+  jobs      ResumeJob[]
+  createdAt DateTime           @default(now())
+}
+
+model UploadedDocument {
+  id        String   @id @default(cuid())
+  owner     String
+  user      User     @relation(fields: [owner], references: [id], onDelete: Cascade)
+  name      String
+  kind      String
+  bytes     Bytes
+  text      String?
+  notice    String?
+  createdAt DateTime @default(now())
+
+  @@unique([owner, id])
+}
+
+enum Verification {
+  EXTRACTED
+  NEEDS_REVIEW
+  USER_VERIFIED
+  AI_SUGGESTED
+  REJECTED
+}
+
+model ResumeFact {
+  id        String       @id @default(cuid())
+  owner     String
+  user      User         @relation(fields: [owner], references: [id], onDelete: Cascade)
+  category  String
+  data      Json
+  status    Verification @default(NEEDS_REVIEW)
+  source    String?
+  evidence  String?
+  updatedAt DateTime     @updatedAt
+
+  @@unique([owner, id])
+  @@index([owner, status])
+}
+
+model ResumeVersion {
+  id        String   @id @default(cuid())
+  owner     String
+  user      User     @relation(fields: [owner], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  origin    String
+  parent    String?
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([owner, id])
+  @@index([owner, createdAt])
+}
+
+model ResumeJob {
+  id        String   @id @default(cuid())
+  owner     String
+  user      User     @relation(fields: [owner], references: [id], onDelete: Cascade)
+  kind      String
+  target    String?
+  state     String   @default("queued")
+  message   String?
+  result    Json?
+  lease     String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  @@index([state, createdAt])
+  @@index([owner, kind])
+}

@@ -1,0 +1,10 @@
+node_modules/
+packages/database/generated/
+.env*
+!.env.example
+.next/
+.turbo/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/

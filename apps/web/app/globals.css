@@ -1,0 +1,118 @@
+@import "tailwindcss";
+:root {
+  --background: #fafafa;
+  --foreground: #18181b;
+  --primary: #123f37;
+  --primary-foreground: #ffffff;
+  --radius: 0.5rem;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --radius-md: var(--radius);
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
+.desk {
+  max-width: 68rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  line-height: 1.55;
+}
+.desk header,
+.desk nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #d5dad8;
+  padding: 1rem 0;
+}
+.desk header {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+.desk nav {
+  justify-content: flex-start;
+}
+.desk a {
+  color: #145346;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.desk nav [aria-current] {
+  font-weight: 700;
+}
+.desk h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 650;
+  margin: 2rem 0 1rem;
+}
+.desk h2 {
+  font-size: 1.4rem;
+  margin: 1.5rem 0 0.6rem;
+  font-weight: 600;
+}
+.desk h3,
+.desk summary {
+  font-weight: 600;
+}
+.desk article,
+.desk details,
+.desk form {
+  margin: 0.65rem 0;
+  padding: 0.85rem;
+  border: 1px solid #d5dad8;
+  border-radius: 0.5rem;
+  background: white;
+}
+.desk label,
+.desk small {
+  display: block;
+  margin: 0.5rem 0;
+}
+.desk input:not([type="hidden"], [type="checkbox"]),
+.desk textarea,
+.desk select {
+  display: block;
+  width: 100%;
+  border: 1px solid #9aaba6;
+  border-radius: 0.3rem;
+  padding: 0.45rem;
+}
+.desk button {
+  padding: 0.45rem 0.8rem;
+  background: #184b40;
+  color: white;
+  border-radius: 0.3rem;
+}
+.desk button:disabled {
+  opacity: 0.5;
+}
+.desk blockquote {
+  border-left: 3px solid #abbdb7;
+  padding-left: 1rem;
+}
+.desk pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+}
+.drop {
+  padding: 1.5rem;
+  border: 1px dashed #82968e;
+}
+.desk ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}

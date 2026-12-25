@@ -1,0 +1,29 @@
+{
+  "name": "jobpilot",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "eslint .",
+    "test": "tsx --test packages/resume/tests/career.test.ts",
+    "format:check": "prettier --check .",
+    "env:check": "tsx scripts/check-env.ts",
+    "generate": "prisma generate --schema packages/database/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "turbo": "^2",
+    "typescript": "~5.9.3",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "prettier": "^3",
+    "tsx": "^4",
+    "@types/node": "^22",
+    "prisma": "^6.19.0",
+    "@jobpilot/config": "workspace:*"
+  }
+}
